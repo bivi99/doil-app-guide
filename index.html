@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ðoil 앱 가이드</title>
+<meta name="claude:search" content="Ðoil 일본 정착 가이드 앱의 앱 가이드 웹페이지 샘플. 책의 펼침면처럼 왼쪽에 설명, 오른쪽에 앱 화면을 두고 번호 핀으로 연결한 챕터형 구성입니다. 시작하기부터 마이까지 7개 챕터, 20개 화면을 담은 E-book 같은 UI 가이드 문서입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 간격 체계: 8 · 16 · 24 · 32 · 48 · 64 만 사용. 제목 자간 -0.02em, 본문 0. 화면 크기는 종류별로 하나. */
+:root{color-scheme:light;--g:#3A9A3E;--ink:#14361B;--cr:#F6FAF6;--paper:#FFFFFF;--tx:#1F2A1F;--sub:#66705F;--line:#E6E9E0;--mute:#A9B1A5;
+ --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--pad:48px;--ph:216px;--fw:128px;--ls:-.02em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cr);color:var(--tx);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{letter-spacing:var(--ls)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--s3)}
+/* top */
+.top{position:sticky;top:0;z-index:10;background:var(--cr);border-bottom:1px solid var(--line)}
+.top .wrap{height:64px;display:flex;align-items:center;gap:var(--s3)}
+.top img{height:24px;width:auto}
+.top b{font-size:14px;color:var(--sub);font-weight:600;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--sub);padding:var(--s1) 12px;border-radius:99px}
+.top nav a.cur{background:var(--ink);color:#fff}
+/* intro */
+.intro{padding:var(--s6) 0 var(--s5)}
+.intro h1{font-size:clamp(32px,4.4vw,52px);line-height:1.15;margin:0 0 var(--s2)}
+.intro p{color:var(--sub);margin:0}
+/* toc */
+.toc{margin-top:var(--s5);border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:var(--s6) 160px minmax(0,1fr) var(--s6);gap:var(--s3);align-items:center;padding:var(--s2) 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row .n{font-size:15px;font-weight:700;color:var(--g)}
+.row h3{margin:0;font-size:18px}
+.strip{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none}
+.strip img{width:56px;height:auto;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
+.row .go{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+/* spread */
+.chap{padding-top:var(--s6)}
+.spread{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;margin-bottom:var(--s4)}
+.spread::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.pg{position:relative;padding:var(--pad) var(--pad) calc(var(--pad) + var(--s4));display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;height:20px;font-size:12px;line-height:20px;color:var(--sub);font-weight:600;margin-bottom:var(--s5)}
+.folio{position:absolute;bottom:var(--s3);font-size:11px;line-height:1;color:var(--mute);font-weight:400}
+.pg:first-child .folio{left:var(--pad)}.pg:last-child .folio{right:var(--pad)}
+/* opener */
+.big{font-size:clamp(88px,11vw,150px);line-height:.9;font-weight:800;color:var(--g);letter-spacing:-.04em}
+.op h2{font-size:clamp(30px,3.2vw,42px);line-height:1.2;margin:var(--s3) 0 var(--s2)}
+.op p{color:var(--sub);margin:0;font-size:18px}
+.flow{flex:1;display:grid;grid-template-columns:repeat(var(--c,4),var(--fw));gap:var(--s4) var(--s2);justify-content:center;align-content:center}
+.flow figure{margin:0}
+.flow figure img{border-radius:12px;border:1px solid var(--line);width:100%}
+.flow figcaption{font-size:12px;line-height:1.4;font-weight:600;margin-top:var(--s1);color:var(--tx)}
+.flow figcaption b{display:block;color:var(--g)}
+/* screen spread */
+.notes h2{font-size:clamp(20px,2vw,24px);line-height:1.3;margin:0 0 var(--s2)}
+.notes h2 span{color:var(--g);margin-right:var(--s1)}
+.notes ul{margin:0;padding:0 0 0 18px;color:var(--sub);font-size:15px;display:grid;gap:var(--s1)}
+.notes+.notes{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line)}
+.sc{display:grid;grid-template-columns:repeat(2,var(--ph));gap:var(--s4);justify-content:center;align-items:start}
+.sc.one{grid-template-columns:var(--ph)}
+.ph img{border-radius:20px;border:1px solid var(--line);width:100%}
+.ph .cap{font-size:14px;line-height:1.4;font-weight:700;margin-top:var(--s1);color:var(--g)}
+@media(max-width:1180px){:root{--ph:min(200px,40vw);--fw:min(116px,24vw);--pad:var(--s4)}}
+@media(max-width:900px){
+ .spread{grid-template-columns:1fr}.spread::before{display:none}
+ .pg+.pg{border-top:1px solid var(--line)}
+ .run:empty{display:none}
+ :root{--ph:200px;--fw:120px}
+ .flow{grid-template-columns:repeat(min(var(--c,4),3),var(--fw))}
+}
+@media(max-width:560px){
+ :root{--pad:var(--s3);--ph:260px;--fw:130px}
+ .wrap{padding:0 var(--s2)}
+ .top b{display:none}
+ .row{grid-template-columns:var(--s4) minmax(0,1fr);gap:var(--s1) var(--s2)}.row .strip{grid-column:1/-1}.row .go{display:none}
+ .flow{grid-template-columns:repeat(min(var(--c,4),2),var(--fw))}
+ .sc{grid-template-columns:var(--ph);gap:var(--s4)}
+}
+.solo .notes{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line)}
+.solo .notes h2{font-size:clamp(20px,2vw,24px);margin:0 0 var(--s2)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="assets/logo.svg" alt="Ðoil"><b>App Guide</b>
+  <nav id="nav"><a href="#contents">목차</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="intro" id="contents">
+  <h1>Ðoil 앱 가이드</h1>
+  <p>7개 챕터, 20개 화면</p>
+  <div class="toc" id="toc"></div>
+</section>
+<div id="book"></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=n=>String(n).padStart(2,'0');
+const SC={
+'01':['스플래시',['로고, 영문 태그라인','하단에 渡日 · 바다를 건너 일본으로']],
+'02':['온보딩 · 앱 소개',['서비스 소개 문구','브랜드 이름과 캐릭터 소개','건너뛰기, 다음']],
+'03':['온보딩 · 주요 기능',['홈 · 정착 가이드 · 일정 · 커뮤니티 · 마이 소개']],
+'04':['온보딩 · 이용 방법',['사용 순서 4단계','시작하기']],
+'05':['로그인',['이메일 · 비밀번호 로그인','이메일로 회원가입','카카오 · Google 간편 로그인']],
+'06':['회원가입',['닉네임 · 이메일 · 비밀번호 입력','필수 · 선택 약관 동의']],
+'07':['정착 프로필 · 목적',['워킹홀리데이 · 취업 · 유학 중 선택','진행 바 1/4']],
+'08':['정착 프로필 · 출국일',['출국일 선택, D-Day 표시','미정이면 예정일 입력 후 마이에서 수정']],
+'09':['홈',['목적 · 지역 표시','D-Day, 정착 진행률','오늘 해야 할 일','마감이 다가오는 일']],
+'10':['정착 가이드 · 단계 선택',['출국 전 · 입국 직후 · 초기 정착 · 귀국 준비','단계별 진행 바','많이 찾는 가이드']],
+'11':['가이드 목록',['검색','행정 · 주거 · 금융 · 생활 필터','할 일에 담긴 가이드 표시']],
+'12':['가이드 상세',['분류 · 읽는 시간 · 준비물 수','상세 정보 · 준비물 · 방법 탭','놓치기 쉬워요','정보만 저장, 내 할 일에 추가']],
+'13':['할 일 추가 시트',['할 일 · 정착 단계 · 날짜 · 메모 입력','마감 알림 받기']],
+'14':['일정 · 체크리스트',['전체 진행률','가이드에서 추가, 직접 추가','남은 할 일 목록']],
+'15':['일정 · 캘린더',['월간 달력, 할 일 있는 날 표시','선택한 날짜의 할 일']],
+'16':['일정 · 마감 임박',['기한이 지난 할 일','3일 안에 마감되는 할 일']],
+'17':['커뮤니티',['전체 · 워홀 · 취업 · 유학 · 질문 게시판','게시글 목록','글쓰기']],
+'18':['게시글 상세',['본문, 공감 · 댓글 수','댓글 목록, 댓글 입력','저장']],
+'19':['글쓰기',['게시판 선택','제목 · 내용 입력','개인정보 주의 안내']],
+'20':['마이',['프로필','정착 진행률 · 저장한 정보 · 작성한 글','내 프로필 · 저장한 정보 · 설정 · Doil 소개','로그아웃']]
+};
+const CH=[
+ ['01','시작하기','앱 소개부터 가입까지',['01','02','03','04','05','06']],
+ ['02','정착 프로필','목적과 출국일 입력',['07','08']],
+ ['03','홈','메인 화면',['09']],
+ ['04','정착 가이드','단계별 가이드를 보고 할 일로 추가',['10','11','12','13']],
+ ['05','일정','체크리스트 · 캘린더 · 마감 임박',['14','15','16']],
+ ['06','커뮤니티','게시글 보기와 글쓰기',['17','18','19']],
+ ['07','마이','프로필 · 저장한 정보 · 설정',['20']]];
+let page=4;const start={};
+$('#book').innerHTML=CH.map((c,ci)=>{
+ const [no,title,lead,ids]=c;start[no]=page;
+ const k=ids.length,cols={1:1,2:2,3:3,4:2,6:3}[k];
+ if(k==1){const id=ids[0],sc=SC[id];const r=`<section class="chap" id="ch${no}"><div class="spread op solo"><div class="pg"><div class="run"><span>Ðoil App Guide</span><span>Chapter ${no}</span></div><div class="big">${no}</div><h2>${esc(title)}</h2><p>${esc(lead)}</p><div class="notes"><h2><span>${id}</span>${esc(sc[0])}</h2><ul>${sc[1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="folio">${pad(page)}</div></div><div class="pg"><div class="run"></div><div class="sc one"><div class="ph"><img src="assets/s${id}.webp" alt="${esc(sc[0])} 화면" loading="lazy"><div class="cap">${id}</div></div></div><div class="folio">${pad(page+1)}</div></div></div></section>`;page+=2;return r}
+ const figs=ids.map(id=>`<figure><img src="assets/s${id}.webp" alt="${esc(SC[id][0])} 화면" loading="lazy"><figcaption><b>${id}</b>${esc(SC[id][0])}</figcaption></figure>`).join('');
+ let out=`<section class="chap" id="ch${no}"><div class="spread op"><div class="pg"><div class="run"><span>Ðoil App Guide</span><span>Chapter ${no}</span></div><div class="big">${no}</div><h2>${esc(title)}</h2><p>${esc(lead)}</p><div class="folio">${pad(page)}</div></div><div class="pg"><div class="run"></div><div class="flow${k==6?' r2':''}" style="--c:${cols}">${figs}</div><div class="folio">${pad(page+1)}</div></div></div>`;
+ page+=2;const prs=[];for(let i=0;i<k;i+=2)prs.push(ids.slice(i,i+2));
+ out+=prs.map(pr=>{
+  const notes=pr.map(id=>`<div class="notes"><h2><span>${id}</span>${esc(SC[id][0])}</h2><ul>${SC[id][1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+  const phones=pr.map(id=>`<div class="ph"><img src="assets/s${id}.webp" alt="${esc(SC[id][0])} 화면" loading="lazy"><div class="cap">${id}</div></div>`).join('');
+  const r=`<div class="spread"><div class="pg"><div class="run"><span>Chapter ${no} · ${esc(title)}</span></div>${notes}<div class="folio">${pad(page)}</div></div><div class="pg"><div class="run"></div><div class="sc${pr.length==1?' one':''}">${phones}</div><div class="folio">${pad(page+1)}</div></div></div>`;
+  page+=2;return r}).join('');
+ return out+'</section>'}).join('');
+$('#toc').innerHTML=CH.map(c=>`<a class="row" href="#ch${c[0]}"><span class="n">${c[0]}</span><h3>${esc(c[1])}</h3><div class="strip">${c[3].map(k=>`<img src="assets/t${k}.webp" alt="" loading="lazy">`).join('')}</div><span class="go">p. ${pad(start[c[0]])}</span></a>`).join('');
+$('#nav').insertAdjacentHTML('beforeend',CH.map(c=>`<a href="#ch${c[0]}">${c[0]} ${esc(c[1])}</a>`).join(''));
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>$(a.getAttribute('href')));
+const onS=()=>{let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});links.forEach((a,i)=>a.classList.toggle('cur',i==c))};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+
+</html>
